@@ -715,6 +715,7 @@
           <button type="button" id="editBtn" class="secondary">Labot</button>
           <button type="submit">Saglabāt</button>
           <button type="button" id="processUndoBtn" class="secondary" title="Atcelt pēdējo izmaiņu soli">↶ Atcelt</button>
+          <button type="button" id="exportProcessCardExcelBtn" class="secondary">Eksportēt uz Excel</button>
           <button type="button" id="closeBtn" class="secondary">Aizvērt</button>
           <button type="button" id="deleteBtn" class="danger hidden">Dzēst</button>
         </div>
@@ -913,6 +914,7 @@
           <button type="submit">Saglabāt</button>
           <button type="button" id="catalogUndoBtn" class="secondary" title="Atcelt pēdējo izmaiņu soli">↶ Atcelt</button>
           <button type="button" id="catalogDeleteBtn" class="danger hidden">Dzēst</button>
+          <button type="button" id="exportCatalogCardExcelBtn" class="secondary">Eksportēt uz Excel</button>
           <button type="button" id="catalogCloseBtn" class="secondary">Aizvērt</button>
         </div>
       </form>
@@ -1077,7 +1079,7 @@
   <script src="DB.js?v=20260818a"></script>
   <script src="Lomas.js?v=20260930a"></script>
   <script src="PVConfirm.js"></script>
-  <script src="ExcelExport.js?v=20260930a"></script>
+  <script src="ExcelExport.js?v=20261221a"></script>
   <script src="Procesa%20kartina.js?v=20260731a"></script>
   <script src="GP%20kataogs.js?v=20260930d"></script>
 
@@ -3566,6 +3568,7 @@
         form.querySelectorAll("input,select,textarea,button").forEach((el)=>{
           if(el.id==="closeBtn") return;
           if(el.id==="editBtn") return;
+          if(el.id==="exportProcessCardExcelBtn") return;
           el.disabled = !editable;
         });
         if($("editBtn")) $("editBtn").classList.toggle("hidden", editable);
@@ -3671,7 +3674,7 @@
         }
         const egp = canEditGp();
         $("catalogEditorForm").querySelectorAll("input,select,textarea,button").forEach(el=>{
-          if(el.id==="catalogCloseBtn" || el.id==="catalogDeleteBtn") return;
+          if(el.id==="catalogCloseBtn" || el.id==="catalogDeleteBtn" || el.id==="exportCatalogCardExcelBtn") return;
           el.disabled=!egp;
         });
         if($("catalogDeleteBtn")){
@@ -3750,7 +3753,7 @@
         }
         if($("catalogEditorCard") && !$("catalogEditorCard").classList.contains("hidden")){
           $("catalogEditorForm").querySelectorAll("input,select,textarea,button").forEach(el=>{
-            if(el.id==="catalogCloseBtn" || el.id==="catalogDeleteBtn") return;
+            if(el.id==="catalogCloseBtn" || el.id==="catalogDeleteBtn" || el.id==="exportCatalogCardExcelBtn") return;
             el.disabled=!egp;
           });
           if($("catalogDeleteBtn")){
